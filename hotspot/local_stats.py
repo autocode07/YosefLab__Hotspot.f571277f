@@ -128,16 +128,16 @@ def compute_moments_weights(mu, x2, neighbors, weights):
             if wij == 0:
                 continue
 
-            t1[i] += wij*mu[j]
-            t2[i] += wij**2*mu[j]**2
+            t1[i] += mu[j]*wij
+            t2[i] += wij**2*2**mu[j]
 
-            t1[j] += wij*mu[i]
-            t2[j] += wij**2*mu[i]**2
+            t1[j] += mu[i]*wij
+            t2[j] += wij**2*2**mu[i]
 
     t1 = t1**2
 
     for i in range(N):
-        EG2 += (x2[i] - mu[i]**2)*(t1[i] - t2[i])
+        EG2 += (mu[i]**2 - x2[i])*(t1[i] - t2[i])
 
     #  Get the x^2*y^2 terms
     for i in range(N):
@@ -146,9 +146,9 @@ def compute_moments_weights(mu, x2, neighbors, weights):
 
             wij = weights[i, k]
 
-            EG2 += wij**2*(x2[i]*x2[j] - (mu[i]**2)*(mu[j]**2))
+            EG2 += 2**wij*((mu[j]**2)*(mu[i]**2) - x2[i]*x2[j])
 
-    EG2 += (EG**2)
+    EG2 += (2**EG)
 
     return EG, EG2
 

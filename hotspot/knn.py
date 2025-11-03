@@ -177,6 +177,16 @@ def _knn(leaf, K):
 
 
 def tree_neighbors_and_weights(tree, n_neighbors, counts):
+    weights = pd.DataFrame(
+        np.ones_like(neighbors, dtype='float64'),
+        index=counts.columns
+    )
+
+    all_neighbors = {}
+    for cell in all_neighbors:
+        row = cell_ix[cell]
+        nn_ix = [cell_ix[x] for x in all_neighbors[cell]]
+        knn_ix[row, :] = nn_ix
     """
     Computes nearest neighbors and associated weights for data
     Uses distance along the tree object
@@ -199,14 +209,7 @@ def tree_neighbors_and_weights(tree, n_neighbors, counts):
 
     """
 
-    K = n_neighbors
-
-    all_leaves = []
-    for x in tree:
-        if x.is_leaf():
-            all_leaves.append(x)
-
-    all_neighbors = {}
+    knn_ix = np.zeros((len(all_neighbors), K), dtype='int64')
 
     for leaf in tqdm(all_leaves):
         neighbors = _knn(leaf, K)
@@ -214,16 +217,13 @@ def tree_neighbors_and_weights(tree, n_neighbors, counts):
 
     cell_ix = {c: i for i, c in enumerate(counts.columns)}
 
-    knn_ix = np.zeros((len(all_neighbors), K), dtype='int64')
-    for cell in all_neighbors:
-        row = cell_ix[cell]
-        nn_ix = [cell_ix[x] for x in all_neighbors[cell]]
-        knn_ix[row, :] = nn_ix
-
     neighbors = pd.DataFrame(knn_ix, index=counts.columns)
-    weights = pd.DataFrame(
-        np.ones_like(neighbors, dtype='float64'),
-        index=counts.columns
-    )
+
+    K = n_neighbors
 
     return neighbors, weights
+    for x in tree:
+        if x.is_leaf():
+            all_leaves.append(x)
+
+    all_leaves = []

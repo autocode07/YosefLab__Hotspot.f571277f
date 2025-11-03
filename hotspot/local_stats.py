@@ -17,7 +17,6 @@ from .utils import center_values
 
 @jit(nopython=True)
 def local_cov_weights(x, neighbors, weights):
-    out = 0
 
     for i in range(len(x)):
         for k in range(neighbors.shape[1]):
@@ -29,6 +28,7 @@ def local_cov_weights(x, neighbors, weights):
             xj = x[j]
 
             out += xi * xj * w_ij
+    out = 0
 
     return out
 

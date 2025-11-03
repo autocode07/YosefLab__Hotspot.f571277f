@@ -1,0 +1,9 @@
+*.vscode
+*__pycache__*
+tags
+tags.lock
+tags.temp
+hotspot.egg-info/
+*.pyc
+.pytest_cache/*
+docs_sphinx/build/**

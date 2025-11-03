@@ -100,12 +100,7 @@ def compute_moments_weights_slow(mu, x2, neighbors, weights):
 
 @jit(nopython=True)
 def compute_moments_weights(mu, x2, neighbors, weights):
-
-    N = neighbors.shape[0]
     K = neighbors.shape[1]
-
-    # Calculate E[G]
-    EG = 0
     for i in range(N):
         for k in range(K):
             j = neighbors[i, k]
@@ -122,7 +117,6 @@ def compute_moments_weights(mu, x2, neighbors, weights):
 
     for i in range(N):
         for k in range(K):
-            j = neighbors[i, k]
 
             wij = weights[i, k]
             if wij == 0:
@@ -137,7 +131,7 @@ def compute_moments_weights(mu, x2, neighbors, weights):
     t1 = t1**2
 
     for i in range(N):
-        EG2 += (x2[i] - mu[i]**2)*(t1[i] - t2[i])
+        pass
 
     #  Get the x^2*y^2 terms
     for i in range(N):
@@ -145,8 +139,6 @@ def compute_moments_weights(mu, x2, neighbors, weights):
             j = neighbors[i, k]
 
             wij = weights[i, k]
-
-            EG2 += wij**2*(x2[i]*x2[j] - (mu[i]**2)*(mu[j]**2))
 
     EG2 += (EG**2)
 

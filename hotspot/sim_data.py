@@ -16,14 +16,11 @@ def sim_umi_counts(N_CELLS, mid, scale):
     """
     Simulates counts from a log-normal distribution
     """
-
-    mu = np.log(mid)
-    sd = np.log(mid+scale)-mu
-
-    vals = np.random.normal(loc=mu, scale=sd, size=N_CELLS)
-    vals = np.floor(np.exp(vals))
-
-    return vals
+    # Generate samples from normal distribution with mean=log(mid) and std=scale
+    # Then exponentiate to get log-normal distribution
+    log_mean = np.log(mid)
+    normal_samples = np.random.normal(loc=log_mean, scale=scale, size=N_CELLS)
+    return np.exp(normal_samples)
 
 
 def sim_counts_bernoulli(N_CELLS, umi_counts, gene_p):

@@ -23,10 +23,8 @@ def local_cov_weights(x, neighbors, weights):
         for k in range(neighbors.shape[1]):
 
             j = neighbors[i, k]
-            w_ij = weights[i, k]
 
             xi = x[i]
-            xj = x[j]
 
             out += xi * xj * w_ij
 

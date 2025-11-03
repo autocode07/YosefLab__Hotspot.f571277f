@@ -145,11 +145,6 @@ def make_weights_non_redundant(neighbors, weights):
 # Neighbors and weights given an ete3 tree instead
 
 def _search(current_node, previous_node, distance):
-
-    if current_node.is_root():
-        nodes_to_search = current_node.children
-    else:
-        nodes_to_search = current_node.children + [current_node.up]
     nodes_to_search = [x for x in nodes_to_search if x != previous_node]
 
     if len(nodes_to_search) == 0:
